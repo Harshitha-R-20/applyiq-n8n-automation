@@ -1,0 +1,1420 @@
+{
+  "name": "ApplyIQ - Internship Discovery (architecture only)",
+  "nodes": [
+    {
+      "name": "Twice Daily 9AM and 2PM IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Start Run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Get Gmail Internship Alerts",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        224
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Read Internship RSS Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "External Board List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        800
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Fetch Career Boards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        608
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Normalize Career Board Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        608
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Adzuna Search Queries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        992
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Search Adzuna India",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        992
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Normalize Adzuna Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        992
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Combine Sources",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        944,
+        400
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Normalize and Prefilter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1168,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Skip Processed Emails",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1392,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Limit to 1 Vacancy Per Run",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Analyze Vacancies with Gemini",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        752,
+        0
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Google Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        224
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Vacancy JSON Schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        896,
+        224
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Validate Score and Flag",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        16
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Remove In-Run Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Build Manual Review Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        208
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Read Saved Applications",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1600,
+        224
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Drop Already Saved",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        224
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Nothing New to Save",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2048,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "List Processed Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2496,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Record Processed Emails",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2720,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Save to Applications Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2048,
+        224
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Eligible for Resume Generation",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2432,
+        -176
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Generate ATS Resume",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        2848,
+        -400
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2192,
+        416
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Upload file",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3200,
+        304
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Update Resume Tracking",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3424,
+        304
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Prepare Resume Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3104,
+        -96
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Build LaTeX Resume",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3328,
+        -96
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Master Resume Template",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3552,
+        -96
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Compile PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3776,
+        -80
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Download Compiled PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        4000,
+        -80
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Find Recruiter Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3648,
+        304
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Filter Recruiter Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3872,
+        304
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Recruiter Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4096,
+        304
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Verify Recruiter Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        4320,
+        208
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Recruiter Not Found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4320,
+        672
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Update Recruiter Status",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4816,
+        480
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Company Name Available",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3360,
+        640
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Email Verified",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4544,
+        208
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Generate Application Email",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        4768,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Google Gemini Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4704,
+        320
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Prepare Application Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5120,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Download Resume for Email",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        5296,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Create Application Draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        5520,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Update Draft Status",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5744,
+        112
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Read Adzuna Daily Usage",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        1088
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Reserve Adzuna Credit",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        1088
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Stamp Pressa Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        -176
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Pressa Quota Check",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2704,
+        -176
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Reserve Pressa Credit",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2896,
+        -176
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Restore Pressa Candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3392,
+        -384
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Stamp Hunter Slots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        640
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Hunter Quota Check",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3808,
+        640
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Reserve Hunter Search",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4000,
+        640
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Restore Hunter Candidate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4208,
+        640
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Read Tracker Before AI",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1600,
+        -256
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Prioritize Fresh Vacancies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1888,
+        -256
+      ],
+      "parameters": {},
+      "disabled": true
+    },
+    {
+      "name": "Verify One-Page Resume",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3904,
+        400
+      ],
+      "parameters": {},
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Twice Daily 9AM and 2PM IST": {
+      "main": [
+        [
+          {
+            "node": "Start Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Run": {
+      "main": [
+        [
+          {
+            "node": "Get Gmail Internship Alerts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Internship RSS Feed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "External Board List",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Adzuna Daily Usage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Gmail Internship Alerts": {
+      "main": [
+        [
+          {
+            "node": "Combine Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Internship RSS Feed": {
+      "main": [
+        [
+          {
+            "node": "Combine Sources",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "External Board List": {
+      "main": [
+        [
+          {
+            "node": "Fetch Career Boards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Career Boards": {
+      "main": [
+        [
+          {
+            "node": "Normalize Career Board Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Career Board Jobs": {
+      "main": [
+        [
+          {
+            "node": "Combine Sources",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Search Adzuna India": {
+      "main": [
+        [
+          {
+            "node": "Normalize Adzuna Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Adzuna Jobs": {
+      "main": [
+        [
+          {
+            "node": "Combine Sources",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Combine Sources": {
+      "main": [
+        [
+          {
+            "node": "Normalize and Prefilter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and Prefilter": {
+      "main": [
+        [
+          {
+            "node": "Skip Processed Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Vacancies with Gemini": {
+      "main": [
+        [
+          {
+            "node": "Validate Score and Flag",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Manual Review Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze Vacancies with Gemini",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vacancy JSON Schema": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Analyze Vacancies with Gemini",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Score and Flag": {
+      "main": [
+        [
+          {
+            "node": "Remove In-Run Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove In-Run Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Read Saved Applications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Manual Review Row": {
+      "main": [
+        [
+          {
+            "node": "Remove In-Run Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Saved Applications": {
+      "main": [
+        [
+          {
+            "node": "Drop Already Saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drop Already Saved": {
+      "main": [
+        [
+          {
+            "node": "Nothing New to Save",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nothing New to Save": {
+      "main": [
+        [
+          {
+            "node": "List Processed Emails",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save to Applications Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Processed Emails": {
+      "main": [
+        [
+          {
+            "node": "Record Processed Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Applications Sheet": {
+      "main": [
+        [
+          {
+            "node": "List Processed Emails",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Eligible for Resume Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate ATS Resume",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate ATS Resume": {
+      "main": [
+        [
+          {
+            "node": "Prepare Resume Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Update Resume Tracking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Resume Data": {
+      "main": [
+        [
+          {
+            "node": "Build LaTeX Resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build LaTeX Resume": {
+      "main": [
+        [
+          {
+            "node": "Master Resume Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Master Resume Template": {
+      "main": [
+        [
+          {
+            "node": "Compile PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Compiled PDF": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Resume Tracking": {
+      "main": [
+        [
+          {
+            "node": "Company Name Available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Recruiter Email": {
+      "main": [
+        [
+          {
+            "node": "Filter Recruiter Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Recruiter Emails": {
+      "main": [
+        [
+          {
+            "node": "Recruiter Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recruiter Found": {
+      "main": [
+        [
+          {
+            "node": "Verify Recruiter Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recruiter Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recruiter Not Found": {
+      "main": [
+        [
+          {
+            "node": "Update Recruiter Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Recruiter Email": {
+      "main": [
+        [
+          {
+            "node": "Email Verified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Verified": {
+      "main": [
+        [
+          {
+            "node": "Generate Application Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recruiter Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Application Email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Application Email": {
+      "main": [
+        [
+          {
+            "node": "Prepare Application Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Application Email": {
+      "main": [
+        [
+          {
+            "node": "Download Resume for Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Resume for Email": {
+      "main": [
+        [
+          {
+            "node": "Create Application Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Application Draft": {
+      "main": [
+        [
+          {
+            "node": "Update Draft Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Name Available": {
+      "main": [
+        [
+          {
+            "node": "Stamp Hunter Slots",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recruiter Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Adzuna Daily Usage": {
+      "main": [
+        [
+          {
+            "node": "Adzuna Search Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adzuna Search Queries": {
+      "main": [
+        [
+          {
+            "node": "Reserve Adzuna Credit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve Adzuna Credit": {
+      "main": [
+        [
+          {
+            "node": "Search Adzuna India",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eligible for Resume Generation": {
+      "main": [
+        [
+          {
+            "node": "Stamp Pressa Slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stamp Pressa Slots": {
+      "main": [
+        [
+          {
+            "node": "Pressa Quota Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pressa Quota Check": {
+      "main": [
+        [
+          {
+            "node": "Reserve Pressa Credit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve Pressa Credit": {
+      "main": [
+        [
+          {
+            "node": "Restore Pressa Candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Pressa Candidate": {
+      "main": [
+        [
+          {
+            "node": "Generate ATS Resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stamp Hunter Slots": {
+      "main": [
+        [
+          {
+            "node": "Hunter Quota Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hunter Quota Check": {
+      "main": [
+        [
+          {
+            "node": "Reserve Hunter Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve Hunter Search": {
+      "main": [
+        [
+          {
+            "node": "Restore Hunter Candidate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Hunter Candidate": {
+      "main": [
+        [
+          {
+            "node": "Find Recruiter Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit to 1 Vacancy Per Run": {
+      "main": [
+        [
+          {
+            "node": "Analyze Vacancies with Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Processed Emails": {
+      "main": [
+        [
+          {
+            "node": "Read Tracker Before AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tracker Before AI": {
+      "main": [
+        [
+          {
+            "node": "Prioritize Fresh Vacancies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioritize Fresh Vacancies": {
+      "main": [
+        [
+          {
+            "node": "Limit to 1 Vacancy Per Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile PDF": {
+      "main": [
+        [
+          {
+            "node": "Verify One-Page Resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify One-Page Resume": {
+      "main": [
+        [
+          {
+            "node": "Download Compiled PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  }
+}
