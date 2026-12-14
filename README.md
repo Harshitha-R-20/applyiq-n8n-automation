@@ -16,16 +16,7 @@ It filters duplicate and irrelevant listings, uses Gemini to assess vacancies an
 
 I still review the draft before sending it.
 
-```mermaid
-flowchart TD
- A[Job sources] --> B[Filter and remove duplicates]
- B --> C[Gemini vacancy analysis]
- C --> D[Google Sheets tracker]
- D --> E[Resume generation]
- E --> F[PDF validation]
- F --> G[Recruiter lookup and verification]
- G --> H[Gmail draft]
-```
+![ApplyIQ workflow overview](assets/workflow-overview.svg)
 
 ## Problems I worked on
 
